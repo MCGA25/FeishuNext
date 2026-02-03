@@ -1,0 +1,17 @@
+export const env = {
+  FEISHU_APP_ID: process.env.FEISHU_APP_ID ?? "",
+  FEISHU_APP_SECRET: process.env.FEISHU_APP_SECRET ?? "",
+  FEISHU_WIKI_SPACE_ID: process.env.FEISHU_WIKI_SPACE_ID ?? "",
+  FEISHU_ABOUT_DOC_TOKEN: process.env.FEISHU_ABOUT_DOC_TOKEN ?? "",
+  FEISHU_BLOG_BITABLE_APP_TOKEN: process.env.FEISHU_BLOG_BITABLE_APP_TOKEN ?? "",
+  FEISHU_BLOG_BITABLE_TABLE_ID: process.env.FEISHU_BLOG_BITABLE_TABLE_ID ?? "",
+  FEISHU_PROJECTS_BITABLE_APP_TOKEN:
+    process.env.FEISHU_PROJECTS_BITABLE_APP_TOKEN ?? "",
+  FEISHU_PROJECTS_BITABLE_TABLE_ID:
+    process.env.FEISHU_PROJECTS_BITABLE_TABLE_ID ?? "",
+} as const;
+
+export function hasFeishuCredentials() {
+  return Boolean(env.FEISHU_APP_ID && env.FEISHU_APP_SECRET);
+}
+

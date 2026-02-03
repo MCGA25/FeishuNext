@@ -1,0 +1,16 @@
+{
+  "name": "我的个人站点",
+  "short_name": "个人站点",
+  "description": "基于飞书文档与多维表格驱动的个人网站",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "48x48",
+      "type": "image/x-icon"
+    }
+  ]
+}

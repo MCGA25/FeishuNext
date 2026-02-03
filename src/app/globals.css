@@ -1,0 +1,294 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --card: #ffffff;
+  --card-foreground: #18181b;
+  --muted: #f4f4f5;
+  --muted-foreground: #52525b;
+  --border: #e4e4e7;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+    --card: #111113;
+    --card-foreground: #f4f4f5;
+    --muted: #18181b;
+    --muted-foreground: #a1a1aa;
+    --border: #27272a;
+  }
+}
+
+html.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --card: #111113;
+  --card-foreground: #f4f4f5;
+  --muted: #18181b;
+  --muted-foreground: #a1a1aa;
+  --border: #27272a;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* --- Feishu/Markdown 阅读排版（轻量 NotionNext 风格） --- */
+.feishu-prose {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--card-foreground);
+}
+.feishu-prose :where(h1, h2, h3) {
+  margin-top: 1.6em;
+  margin-bottom: 0.6em;
+  line-height: 1.25;
+  font-weight: 650;
+}
+.feishu-prose :where(h1) {
+  font-size: 1.6em;
+}
+.feishu-prose :where(h2) {
+  font-size: 1.3em;
+}
+.feishu-prose :where(h3) {
+  font-size: 1.1em;
+}
+.feishu-prose :where(p) {
+  margin: 0.8em 0;
+}
+.feishu-prose :where(ul, ol) {
+  margin: 0.8em 0;
+  padding-left: 1.2em;
+}
+.feishu-prose :where(li) {
+  margin: 0.25em 0;
+}
+.feishu-a {
+  color: #2563eb; /* blue-600 */
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.feishu-img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  margin: 0.9em 0;
+}
+.feishu-img-clickable {
+  cursor: zoom-in;
+}
+.feishu-lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.feishu-lightbox-inner {
+  max-width: min(1100px, 100%);
+  max-height: min(85vh, 100%);
+}
+.feishu-lightbox-img {
+  max-width: 100%;
+  max-height: 85vh;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  cursor: zoom-out;
+}
+.feishu-blockquote {
+  margin: 1em 0;
+  padding: 0.6em 0.9em;
+  border-left: 4px solid var(--border);
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+.feishu-pre {
+  overflow: auto;
+  padding: 0.9em 1em;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #0b1020;
+  color: #e5e7eb;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.feishu-codeblock {
+  margin: 1em 0;
+}
+.feishu-codeblock-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  background: var(--muted);
+}
+.feishu-codeblock-lang {
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+.feishu-codeblock-copy {
+  font-size: 12px;
+  color: var(--card-foreground);
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 4px 8px;
+  border-radius: 999px;
+}
+.feishu-codeblock-copy:hover {
+  background: var(--muted);
+}
+.feishu-codeblock .feishu-pre {
+  margin: 0;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+.feishu-code {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+      "Courier New", monospace);
+}
+.feishu-prose :where(p > code, li > code) {
+  font-size: 0.9em;
+  padding: 0.15em 0.35em;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--muted);
+  color: var(--card-foreground);
+}
+.feishu-table-wrap {
+  overflow: auto;
+  margin: 1em 0;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+.feishu-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  font-size: 14px;
+}
+.feishu-table :where(th, td) {
+  border-bottom: 1px solid var(--border);
+  padding: 10px 12px;
+  vertical-align: top;
+}
+.feishu-table :where(th) {
+  text-align: left;
+  background: var(--muted);
+  font-weight: 600;
+}
+
+/* 布局：正文 + 右侧目录（大屏显示，小屏隐藏目录） */
+.feishu-doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+@media (min-width: 1024px) {
+  .feishu-doc-layout {
+    grid-template-columns: minmax(0, 1fr) 240px;
+    align-items: start;
+  }
+  .feishu-doc-aside {
+    position: sticky;
+    top: 80px;
+  }
+}
+.feishu-doc-aside {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .feishu-doc-aside {
+    display: block;
+  }
+}
+.feishu-toc {
+  border-left: 1px solid var(--border);
+  padding-left: 14px;
+}
+.feishu-toc-title {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  margin-bottom: 8px;
+}
+.feishu-toc-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.feishu-toc-item {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  text-decoration: none;
+  line-height: 1.4;
+}
+.feishu-toc-item:hover {
+  color: var(--card-foreground);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.feishu-toc-depth-3 {
+  padding-left: 10px;
+}
+
+.feishu-mermaid {
+  margin: 1em 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  overflow: auto;
+}
+
+/* 顶部主题切换 */
+.feishu-theme-toggle {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+.feishu-theme-btn {
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+.feishu-theme-btn.is-active {
+  color: var(--card-foreground);
+  background: var(--muted);
+  border-color: var(--border);
+}
+.feishu-mermaid-error {
+  margin: 1em 0;
+  padding: 12px;
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+  background: #fff1f2;
+  color: #9f1239;
+  font-size: 14px;
+}
